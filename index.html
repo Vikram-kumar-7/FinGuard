@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+  <title>FinGuard AI | Fraud Intelligence</title>
+  <style>
+    :root {
+      --bg: #080d19;
+      --sidebar: #0c1322;
+      --panel: #111b2d;
+      --panel2: #152239;
+      --border: #26364d;
+      --text: #f1f5f9;
+      --muted: #91a3ba;
+      --cyan: #38d9f5;
+      --blue: #5488ff;
+      --green: #36e0a1;
+      --red: #ff617c;
+      --yellow: #ffc96b;
+      --input: #0a1321;
+      --shadow: 0 12px 35px #00000018;
+    }
+
+    body.light {
+      --bg: #f2f5fb;
+      --sidebar: #ffffff;
+      --panel: #ffffff;
+      --panel2: #edf3fb;
+      --border: #dce4ef;
+      --text: #182337;
+      --muted: #65758c;
+      --cyan: #0786a8;
+      --blue: #3868e8;
+      --green: #12845c;
+      --red: #d73755;
+      --yellow: #956000;
+      --input: #f7f9fd;
+      --shadow: 0 8px 25px #2336530c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 20px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      min-height: 100vh;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 8px;
+    }
+
+    .brand-icon {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #18c8e9, #4268ff);
+      color: #ffffff;
+      font-size: 25px;
+    }
+
+    .brand h2 {
+      font-size: 19px;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 1.6px;
+      margin-top: 5px;
+    }
+
+    .nav-label {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      padding: 0 12px;
+      margin-bottom: 10px;
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      padding: 12px;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      font-size: 12px;
+      text-align: left;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--cyan);
+      background: var(--panel2);
+      border-color: var(--border);
+    }
+
+    .nav-icon {
+      width: 20px;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+    }
+
+    .security-card {
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel2);
+    }
+
+    .security-card h3 {
+      font-size: 12px;
+      margin: 8px 0;
+    }
+
+    .security-card p {
+      font-size: 11px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .pulse-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      margin-right: 7px;
+    }
+
+    .main {
+      min-width: 0;
+    }
+
+    .topbar {
+      min-height: 76px;
+      padding: 14px 30px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--sidebar);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar h2 {
+      font-size: 15px;
+    }
+
+    .topbar p {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      border: 1px solid var(--border);
+      background: var(--panel2);
+      border-radius: 30px;
+      padding: 9px 12px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .avatar {
+      width: 37px;
+      height: 37px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: var(--cyan);
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .content {
+      padding: 28px 30px 40px;
+      max-width: 1600px;
+      margin: auto;
+    }
+
+    .page-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 23px;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      color: var(--cyan);
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+
+    .page-heading h1 {
+      font-size: clamp(24px, 3vw, 33px);
+      letter-spacing: -0.8px;
+    }
+
+    .page-heading p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      margin-top: 8px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 15px;
+      color: #06111d;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: linear-gradient(120deg, #38d9f5, #79baff);
+      transition: 0.2s;
+    }
+
+    .button:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .button.secondary {
+      color: var(--text);
+      background: var(--panel2);
+      border-color: var(--border);
+    }
+
+    .button:disabled {
+      transform: none;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card,
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .stat-card {
+      padding: 19px;
+    }
+
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .stat-icon {
+      font-size: 19px;
+    }
+
+    .stat-value {
+      font-size: clamp(23px, 2.2vw, 31px);
+      font-weight: 750;
+      letter-spacing: -0.8px;
+      margin: 19px 0 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .stat-foot {
+      font-size: 10px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .cyan {
+      color: var(--cyan);
+    }
+
+    .green {
+      color: var(--green);
+    }
+
+    .red {
+      color: var(--red);
+    }
+
+    .yellow {
+      color: var(--yellow);
+    }
+
+    .layout-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      gap: 17px;
+      margin-bottom: 18px;
+    }
+
+    .panel {
+      padding: 21px;
+      margin-bottom: 18px;
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 19px;
+    }
+
+    .panel-heading h2 {
+      font-size: 15px;
+    }
+
+    .panel-heading p {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+      margin-top: 6px;
+    }
+
+    .tag {
+      font-size: 9px;
+      color: var(--cyan);
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 9px;
+      white-space: nowrap;
+    }
+
+    canvas {
+      width: 100%;
+      height: 210px;
+      display: block;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 9px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .legend-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .model-status {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel2);
+      margin-bottom: 14px;
+    }
+
+    .model-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--cyan);
+      font-size: 19px;
+    }
+
+    .model-status h3 {
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .model-status p {
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .model-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+    }
+
+    .model-row:last-child {
+      border-bottom: 0;
+    }
+
+    .model-row span:first-child {
+      color: var(--muted);
+    }
+
+    .section {
+      margin-top: 24px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+      margin-top: 7px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 9px;
+    }
+
+    .field input {
+      width: 100%;
+      background: var(--input);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 8px;
+      outline: none;
+      font-size: 13px;
+    }
+
+    .field input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px #38d9f51b;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 19px;
+    }
+
+    .result-box {
+      margin-top: 17px;
+      padding: 16px;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .result-box h3 {
+      font-size: 16px;
+      margin-bottom: 7px;
+    }
+
+    .result-box p {
+      color: var(--muted);
+      margin-top: 5px;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+
+    .metric-card {
+      padding: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .metric-card p {
+      color: var(--muted);
+      font-size: 9px;
+      margin-bottom: 12px;
+    }
+
+    .metric-card strong {
+      font-size: clamp(18px, 2vw, 25px);
+      overflow-wrap: anywhere;
+    }
+
+    .performance-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(270px, 0.8fr);
+      gap: 17px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 350px;
+      font-size: 11px;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      border: 1px solid var(--border);
+      padding: 13px 10px;
+      text-align: center;
+    }
+
+    .matrix-table th {
+      color: var(--muted);
+      background: var(--panel2);
+    }
+
+    .matrix-table td {
+      font-weight: 700;
+    }
+
+    .good-cell {
+      color: var(--green);
+    }
+
+    .bad-cell {
+      color: var(--red);
+    }
+
+    .progress-row {
+      margin: 17px 0;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .progress-meta span:first-child {
+      color: var(--muted);
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #298de9, #39def0);
+      transition: width 0.5s;
+    }
+
+    .activity-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 530px;
+      font-size: 11px;
+    }
+
+    .activity-table th {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .activity-table td {
+      padding: 13px 12px;
+      border-bottom: 1px solid var(--border);
+      overflow-wrap: anywhere;
+    }
+
+    .badge {
+      display: inline-block;
+      border-radius: 20px;
+      padding: 5px 8px;
+      font-size: 10px;
+    }
+
+    .badge-fraud {
+      color: var(--red);
+      background: #ff617c18;
+    }
+
+    .badge-safe {
+      color: var(--green);
+      background: #36e0a118;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 10px;
+    }
+
+    .disclaimer {
+      margin-top: 16px;
+      padding: 13px 15px;
+      border: 1px solid #9c7b3b66;
+      background: #8b641315;
+      color: var(--yellow);
+      border-radius: 9px;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    footer {
+      text-align: center;
+      padding: 23px 10px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 99;
+      max-width: calc(100vw - 36px);
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel);
+      color: var(--text);
+      font-size: 12px;
+      display: none;
+      box-shadow: var(--shadow);
+    }
+
+    .toast.toast-error {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    @media (max-width: 1150px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .layout-two {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .topbar {
+        padding: 13px 17px;
+      }
+
+      .content {
+        padding: 22px 16px 32px;
+      }
+
+      .performance-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .mobile-menu {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+
+      .stat-card {
+        padding: 13px;
+      }
+
+      .stat-value {
+        font-size: 22px;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .page-heading {
+        flex-direction: column;
+      }
+
+      .panel {
+        padding: 15px;
+      }
+
+      .top-actions {
+        gap: 6px;
+      }
+
+      .status-pill {
+        font-size: 9px;
+        padding: 8px;
+      }
+
+      .avatar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard">
+        <div class="brand-icon">⬡</div>
+        <div>
+          <h2>FinGuard AI</h2>
+          <p>FRAUD INTELLIGENCE</p>
+        </div>
+      </a>
+
+      <div>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="nav-list">
+          <a class="nav-link active" href="#dashboard"><span class="nav-icon">◫</span> Overview</a>
+          <a class="nav-link" href="#manualAnalysis"><span class="nav-icon">⌕</span> Risk Analysis</a>
+          <a class="nav-link" href="#mlDetection"><span class="nav-icon">✳</span> AI Detection</a>
+          <a class="nav-link" href="#modelAnalytics"><span class="nav-icon">▥</span> Model Analytics</a>
+          <a class="nav-link" href="#activity"><span class="nav-icon">☷</span> Activity Log</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="nav-label">SYSTEM</div>
+        <nav class="nav-list">
+          <button class="nav-link" id="sidebarConnection" type="button"><span class="nav-icon">◎</span> API Connection</button>
+          <button class="nav-link" id="sidebarRefresh" type="button"><span class="nav-icon">↻</span> Refresh Dashboard</button>
+          <button class="nav-link" id="themeToggle" type="button"><span class="nav-icon">◐</span> Switch Light / Dark</button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="security-card">
+          <div style="font-size: 22px">🛡️</div>
+          <h3><span class="pulse-dot"></span>Security Monitoring</h3>
+          <p>Rule-based screening and trained ML predictions are available when the backend is online.</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="button secondary mobile-menu" id="mobileTheme" type="button">◐ Theme</button>
+          <div>
+            <h2>Security Operations Center</h2>
+            <p id="currentDate">FinGuard AI / Overview</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <div class="status-pill" id="connectionPill">● Checking API</div>
+          <div class="avatar">FG</div>
+        </div>
+      </header>
+
+      <main class="content" id="dashboard">
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow">◈ Intelligence dashboard</div>
+            <h1>Financial Security Overview</h1>
+            <p>Analyze transaction risk, test your ML model and monitor suspicious activity.</p>
+          </div>
+          <button class="button" id="topRefresh" type="button">↻ Refresh Data</button>
+        </section>
+
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">Backend Status</span><span class="stat-icon cyan">◉</span></div>
+            <div class="stat-value" id="systemStatus">Checking</div>
+            <div class="stat-foot" id="backendSub">Connecting to local API</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">Transactions Analyzed</span><span class="stat-icon cyan">⇄</span></div>
+            <div class="stat-value" id="transactionsAnalyzed">0</div>
+            <div class="stat-foot">Stored in SQLite database</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">Fraud Alerts</span><span class="stat-icon red">⚑</span></div>
+            <div class="stat-value red" id="fraudAlerts">0</div>
+            <div class="stat-foot">Suspicious or high-risk flags</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">Test ROC-AUC</span><span class="stat-icon green">⌁</span></div>
+            <div class="stat-value green" id="overviewAuc">—</div>
+            <div class="stat-foot">Saved model evaluation score</div>
+          </div>
+        </section>
+
+        <section class="layout-two">
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Recent Risk Activity</h2>
+                <p>Risk scores from saved backend history.</p>
+              </div>
+              <span class="tag">SAVED HISTORY</span>
+            </div>
+            <canvas id="activityChart" aria-label="Recent risk score chart"></canvas>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-dot" style="background: #38d9f5"></span>Risk score</span>
+              <span class="legend-item"><span class="legend-dot" style="background: #ff617c"></span>High risk (40+)</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Model Health</h2>
+                <p>Trained model and dataset summary.</p>
+              </div>
+              <span class="tag" id="modelTag">MODEL</span>
+            </div>
+            <div class="model-status">
+              <div class="model-icon">✳</div>
+              <div>
+                <h3 id="modelName">Random Forest Classifier</h3>
+                <p id="modelDescription">Waiting for metrics...</p>
+              </div>
+            </div>
+            <div class="model-row"><span>Dataset records</span><strong id="modelDatasetRows">—</strong></div>
+            <div class="model-row"><span>Training records</span><strong id="modelTrainingRows">—</strong></div>
+            <div class="model-row"><span>Test records</span><strong id="modelTestingRows">—</strong></div>
+            <div class="model-row"><span>Fraud recall (detection rate)</span><strong class="yellow" id="modelRecall">—</strong></div>
+          </div>
+        </section>
+
+        <section class="panel" id="manualAnalysis">
+          <div class="panel-heading">
+            <div>
+              <h2>Transaction Risk Analysis</h2>
+              <p>Screen a transaction using rule-based risk indicators.</p>
+            </div>
+            <span class="tag">RULE ENGINE</span>
+          </div>
+          <form id="transactionForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="amount">Transaction amount (₹ INR)</label>
+                <input id="amount" type="number" min="0" step="0.01" value="75000" required>
+              </div>
+              <div class="field">
+                <label for="hour">Transaction hour (0–23)</label>
+                <input id="hour" type="number" min="0" max="23" step="1" value="2" required>
+              </div>
+              <div class="field">
+                <label for="frequency">Transactions in last hour</label>
+                <input id="frequency" type="number" min="0" step="1" value="12" required>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="button" type="submit" id="analyzeButton">⌕ Analyze Risk</button>
+              <button class="button secondary" type="reset">Reset Fields</button>
+            </div>
+          </form>
+          <div class="result-box" id="result" aria-live="polite">Enter transaction details and select Analyze Risk.</div>
+        </section>
+
+        <section class="panel" id="mlDetection">
+          <div class="panel-heading">
+            <div>
+              <h2>AI Fraud Detection Lab</h2>
+              <p>Evaluate a randomly selected dataset row against the trained Random Forest model.</p>
+            </div>
+            <span class="tag">MACHINE LEARNING</span>
+          </div>
+          <div class="model-status">
+            <div class="model-icon">⌘</div>
+            <div>
+              <h3>Random Forest Prediction Engine</h3>
+              <p>Uses 30 input features: Time, V1–V28 and Amount.</p>
+            </div>
+          </div>
+          <button class="button" id="mlTestButton" type="button">✳ Evaluate Dataset Sample</button>
+          <div class="result-box" id="mlResult" aria-live="polite">Select the button to evaluate one dataset sample.</div>
+          <div class="disclaimer">Educational demonstration only. Does not connect to a bank or guarantee real-world fraud detection.</div>
+        </section>
+
+        <section class="section" id="modelAnalytics">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">◈ Model evaluation</div>
+              <h1 style="font-size: 25px">ML Performance Analytics</h1>
+              <p>Evaluation metrics from held-out test data. Fraud recall measures the percentage of fraud cases detected.</p>
+            </div>
+            <button class="button secondary" id="refreshMetrics" type="button">↻ Refresh Metrics</button>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card"><p>ACCURACY</p><strong id="mlAccuracy" class="cyan">—</strong></div>
+            <div class="metric-card"><p>FRAUD PRECISION</p><strong id="mlPrecision">—</strong></div>
+            <div class="metric-card"><p>FRAUD RECALL</p><strong id="mlRecall" class="yellow">—</strong></div>
+            <div class="metric-card"><p>F1-SCORE</p><strong id="mlF1">—</strong></div>
+            <div class="metric-card"><p>ROC-AUC</p><strong id="mlRocAuc" class="green">—</strong></div>
+          </div>
+
+          <div class="performance-layout">
+            <div class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Confusion Matrix</h2>
+                  <p>Actual class versus predicted class.</p>
+                </div>
+                <span class="tag">TEST SET</span>
+              </div>
+              <div class="table-wrap">
+                <table class="matrix-table">
+                  <thead>
+                    <tr>
+                      <th>Actual / Predicted</th>
+                      <th>Genuine</th>
+                      <th>Fraud</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th>Genuine</th>
+                      <td class="good-cell" id="mlTN">—</td>
+                      <td class="bad-cell" id="mlFP">—</td>
+                    </tr>
+                    <tr>
+                      <th>Fraud</th>
+                      <td class="bad-cell" id="mlFN">—</td>
+                      <td class="good-cell" id="mlTP">—</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="section-subtitle" style="margin-top: 13px">
+                TN: genuine correctly identified. FP: genuine incorrectly flagged. FN: fraud missed. TP: fraud correctly detected.
+              </p>
+            </div>
+
+            <div class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Metric Breakdown</h2>
+                  <p>Visual comparison of model metrics.</p>
+                </div>
+              </div>
+              <div id="metricBars"><p class="section-subtitle">Loading metrics...</p></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Evaluation Summary</h2>
+                <p id="metricsSummary">Loading evaluation details...</p>
+              </div>
+              <span class="tag" id="datasetSizeTag">DATASET</span>
+            </div>
+            <div class="disclaimer">
+              The dataset is highly imbalanced. Genuine transactions outnumber fraud cases, so accuracy alone is not the fraud detection rate. Fraud recall, precision, F1-score, and the confusion matrix show how well fraud is actually caught.
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="activity">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">◈ Monitoring</div>
+              <h1 style="font-size: 25px">Recent Activity Log</h1>
+              <p>Saved in the backend SQLite database. Survives refresh and restart.</p>
+            </div>
+            <button class="button secondary" id="clearActivity" type="button">Clear History</button>
+          </div>
+          <div class="panel">
+            <div class="table-wrap">
+              <table class="activity-table">
+                <thead>
+                  <tr>
+                    <th>TIME</th>
+                    <th>METHOD</th>
+                    <th>RESULT</th>
+                    <th>SCORE</th>
+                    <th>DETAIL</th>
+                  </tr>
+                </thead>
+                <tbody id="activityBody">
+                  <tr>
+                    <td colspan="5" class="empty-state">No activity recorded yet.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <footer>FinGuard AI © 2026 · B.Tech Machine Learning Project · Educational use only</footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+
+    const API = "http://127.0.0.1:8000";
+    const $ = id => document.getElementById(id);
+
+    let riskScores = [];
+    let toastTimer = null;
+
+    function fmt(value) {
+      const number = Number(value);
+      return Number.isFinite(number) ? number.toLocaleString("en-IN") : "—";
+    }
+
+    function percent(value) {
+      const number = Number(value);
+      if (!Number.isFinite(number)) {
+        return "—";
+      }
+      return (number * 100).toFixed(2) + "%";
+    }
+
+    function showToast(message, isError = false) {
+      const toast = $("toast");
+      toast.textContent = message;
+      toast.classList.toggle("toast-error", Boolean(isError));
+      toast.style.display = "block";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.style.display = "none";
+      }, 3500);
+    }
+
+    window.addEventListener("error", event => {
+      const message = event && event.message ? event.message : "Unexpected JavaScript error.";
+      showToast("JS Error: " + message, true);
+    });
+
+    window.addEventListener("unhandledrejection", event => {
+      const reason = event && event.reason ? (event.reason.message || String(event.reason)) : "Unhandled promise rejection.";
+      showToast("Error: " + reason, true);
+    });
+
+    async function apiRequest(path, options = {}) {
+      const response = await fetch(`${API}${path}`, {
+        ...options,
+        headers: {
+          ...(options.body ? { "Content-Type": "application/json" } : {}),
+          ...(options.headers || {})
+        }
+      });
+
+      let data;
+      try {
+        data = await response.json();
+      } catch {
+        throw new Error("Backend returned an invalid response.");
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          typeof data.detail === "string" ? data.detail : `Request failed (${response.status})`
+        );
+      }
+
+      return data;
+    }
+
+    function formatTimestamp(isoString) {
+      if (!isoString) {
+        return "—";
+      }
+      const parsed = new Date(isoString);
+      if (Number.isNaN(parsed.getTime())) {
+        return String(isoString);
+      }
+      return parsed.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+
+    function formatHistoryDetail(item) {
+      const parts = [`#${item.id}`];
+
+      if (item.dataset_row !== null && item.dataset_row !== undefined) {
+        parts.push(`Row ${fmt(item.dataset_row)}`);
+      }
+      if (item.actual_class !== null && item.actual_class !== undefined) {
+        const actualText = Number(item.actual_class) === 1 ? "Actual: Fraud" : "Actual: Genuine";
+        parts.push(actualText);
+      }
+      if (item.fraud_probability_percent !== null && item.fraud_probability_percent !== undefined) {
+        parts.push(`Prob ${Number(item.fraud_probability_percent).toFixed(2)}%`);
+      } else if (item.amount !== null && item.amount !== undefined) {
+        parts.push(`₹${fmt(item.amount)}`);
+      }
+
+      if (Array.isArray(item.reasons) && item.reasons.length) {
+        parts.push(item.reasons.join("; "));
+      }
+
+      return parts.join(" · ");
+    }
+
+    function renderEmptyHistory(message) {
+      const body = $("activityBody");
+      body.replaceChildren();
+      const row = document.createElement("tr");
+      const cell = document.createElement("td");
+      cell.colSpan = 5;
+      cell.className = "empty-state";
+      cell.textContent = message;
+      row.appendChild(cell);
+      body.appendChild(row);
+      drawActivityChart();
+    }
+
+    function renderHistory(transactions) {
+      const body = $("activityBody");
+      body.replaceChildren();
+
+      if (!Array.isArray(transactions) || !transactions.length) {
+        riskScores = [];
+        renderEmptyHistory("No activity recorded yet.");
+        return;
+      }
+
+      transactions.forEach(item => {
+        const row = document.createElement("tr");
+        const isMl = item.fraud_probability_percent !== null && item.fraud_probability_percent !== undefined;
+        const scoreValue = Number(item.risk_score ?? 0);
+        const scoreText = isMl
+          ? `${Number(item.fraud_probability_percent).toFixed(2)}% prob`
+          : `${scoreValue}/100`;
+        const isAlert = Boolean(item.is_alert) || item.status === "Suspicious" || item.status === "High Risk";
+
+        const cells = [
+          formatTimestamp(item.timestamp),
+          item.method || "—",
+          item.status || "—",
+          scoreText,
+          formatHistoryDetail(item)
+        ];
+
+        cells.forEach((value, index) => {
+          const cell = document.createElement("td");
+          if (index === 2) {
+            const badge = document.createElement("span");
+            badge.className = "badge " + (isAlert ? "badge-fraud" : "badge-safe");
+            badge.textContent = String(value);
+            cell.appendChild(badge);
+          } else {
+            cell.textContent = String(value);
+          }
+          row.appendChild(cell);
+        });
+
+        body.appendChild(row);
+      });
+
+      /* Rebuild chart from oldest to newest for the last 10 records */
+      const chronological = transactions.slice(0, 10).reverse();
+      riskScores = chronological.map(item => ({
+        score: Math.max(0, Math.min(100, Number(item.risk_score ?? 0)))
+      }));
+      drawActivityChart();
+    }
+
+    async function loadHistory() {
+      try {
+        const data = await apiRequest("/history?limit=30");
+        renderHistory(data.transactions || []);
+      } catch {
+        /* Silent catch when backend is offline */
+      }
+    }
+
+    function drawActivityChart() {
+      const canvas = $("activityChart");
+      if (!canvas) {
+        return;
+      }
+      const width = canvas.clientWidth;
+      if (!width) {
+        return;
+      }
+
+      const height = 210;
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      const style = getComputedStyle(document.body);
+      const gridColor = style.getPropertyValue("--border").trim() || "#26364b";
+      const mutedColor = style.getPropertyValue("--muted").trim() || "#8095ad";
+      const left = 34;
+      const right = 12;
+      const top = 15;
+      const bottom = 30;
+      const chartWidth = Math.max(0, width - left - right);
+      const chartHeight = height - top - bottom;
+
+      ctx.font = "10px Segoe UI, Arial";
+      ctx.textBaseline = "middle";
+
+      [0, 25, 50, 75, 100].forEach(value => {
+        const y = top + chartHeight * (1 - value / 100);
+        ctx.strokeStyle = gridColor;
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(width - right, y);
+        ctx.stroke();
+
+        ctx.fillStyle = mutedColor;
+        ctx.textAlign = "right";
+        ctx.fillText(String(value), left - 8, y);
+      });
+
+      if (!riskScores.length) {
+        ctx.fillStyle = mutedColor;
+        ctx.textAlign = "center";
+        ctx.fillText("Run a risk analysis to populate this chart", width / 2, height / 2);
+        return;
+      }
+
+      const points = riskScores.slice(-10);
+      const xAt = index => (
+        points.length === 1 ? left + chartWidth / 2 : left + (chartWidth * index) / (points.length - 1)
+      );
+      const yAt = score => top + chartHeight * (1 - score / 100);
+
+      ctx.beginPath();
+      points.forEach((item, index) => {
+        const x = xAt(index);
+        const y = yAt(item.score);
+        if (index === 0) {
+          ctx.moveTo(x, y);
+        } else {
+          ctx.lineTo(x, y);
+        }
+      });
+      ctx.strokeStyle = "#38d9f5";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      points.forEach((item, index) => {
+        const x = xAt(index);
+        const y = yAt(item.score);
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = item.score >= 40 ? "#ff617c" : "#38d9f5";
+        ctx.fill();
+
+        ctx.fillStyle = mutedColor;
+        ctx.textAlign = "center";
+        ctx.fillText(String(index + 1), x, height - 12);
+      });
+    }
+
+    async function refreshStats() {
+      try {
+        const stats = await apiRequest("/stats");
+        $("systemStatus").textContent = "Online";
+        $("systemStatus").className = "stat-value green";
+        $("backendSub").textContent = "API responding successfully";
+        $("transactionsAnalyzed").textContent = fmt(stats.transactions_analyzed);
+        $("fraudAlerts").textContent = fmt(stats.fraud_alerts);
+        $("connectionPill").textContent = "● Backend Connected";
+        $("connectionPill").style.color = "var(--green)";
+      } catch {
+        $("systemStatus").textContent = "Offline";
+        $("systemStatus").className = "stat-value red";
+        $("backendSub").textContent = "Start the FastAPI server";
+        $("connectionPill").textContent = "● Backend Offline";
+        $("connectionPill").style.color = "var(--red)";
+      }
+    }
+
+    function setMetric(id, value) {
+      $(id).textContent = value;
+    }
+
+    async function loadMetrics() {
+      const button = $("refreshMetrics");
+      button.disabled = true;
+
+      try {
+        const metrics = await apiRequest("/model-metrics");
+        setMetric("mlAccuracy", percent(metrics.accuracy));
+        setMetric("mlPrecision", percent(metrics.fraud_precision));
+        setMetric("mlRecall", percent(metrics.fraud_recall));
+        setMetric("mlF1", percent(metrics.fraud_f1_score));
+        setMetric("mlRocAuc", percent(metrics.roc_auc));
+        setMetric("overviewAuc", percent(metrics.roc_auc));
+
+        setMetric("modelName", metrics.model_name || "Trained classifier");
+        setMetric("modelDescription", "Saved evaluation metrics loaded successfully");
+        setMetric("modelDatasetRows", fmt(metrics.dataset_rows));
+        setMetric("modelTrainingRows", fmt(metrics.training_rows));
+        setMetric("modelTestingRows", fmt(metrics.testing_rows));
+        setMetric("modelRecall", percent(metrics.fraud_recall));
+        setMetric("datasetSizeTag", fmt(metrics.dataset_rows) + " ROWS");
+
+        const cm = metrics.confusion_matrix || {};
+        setMetric("mlTN", fmt(cm.true_negative));
+        setMetric("mlFP", fmt(cm.false_positive));
+        setMetric("mlFN", fmt(cm.false_negative));
+        setMetric("mlTP", fmt(cm.true_positive));
+
+        $("metricsSummary").textContent =
+          `${metrics.model_name || "The model"} was evaluated on ` +
+          `${fmt(metrics.testing_rows)} test records after training on ` +
+          `${fmt(metrics.training_rows)} records. Fraud recall is ` +
+          `${percent(metrics.fraud_recall)}.`;
+
+        const metricList = [
+          ["Accuracy", metrics.accuracy],
+          ["Fraud Precision", metrics.fraud_precision],
+          ["Fraud Recall", metrics.fraud_recall],
+          ["F1-score", metrics.fraud_f1_score],
+          ["ROC-AUC", metrics.roc_auc]
+        ];
+
+        const container = $("metricBars");
+        container.replaceChildren();
+
+        metricList.forEach(([label, value]) => {
+          const row = document.createElement("div");
+          row.className = "progress-row";
+
+          const meta = document.createElement("div");
+          meta.className = "progress-meta";
+          const name = document.createElement("span");
+          name.textContent = label;
+          const score = document.createElement("span");
+          score.textContent = percent(value);
+          meta.append(name, score);
+
+          const track = document.createElement("div");
+          track.className = "progress-track";
+          const fill = document.createElement("div");
+          fill.className = "progress-fill";
+          const numeric = Number(value);
+          fill.style.width = Number.isFinite(numeric)
+            ? `${Math.max(0, Math.min(100, numeric * 100))}%`
+            : "0%";
+          track.appendChild(fill);
+
+          row.append(meta, track);
+          container.appendChild(row);
+        });
+
+        $("modelTag").textContent = "MODEL READY";
+      } catch (error) {
+        $("metricsSummary").textContent = "Metrics unavailable: " + error.message;
+        $("modelDescription").textContent = "Could not load model metrics";
+        $("modelTag").textContent = "MODEL PENDING";
+        showToast("Could not load model metrics. Check the backend.", true);
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    /* Rule-based risk analysis */
+    $("transactionForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = $("analyzeButton");
+      const result = $("result");
+      button.disabled = true;
+      result.textContent = "Analyzing transaction...";
+
+      const payload = {
+        amount: Number($("amount").value),
+        hour: Number($("hour").value),
+        transactions_last_hour: Number($("frequency").value)
+      };
+
+      try {
+        const data = await apiRequest("/analyze", {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+
+        result.replaceChildren();
+        const score = Number(data.risk_score ?? 0);
+        const suspicious = data.status === "Suspicious";
+        const heading = document.createElement("h3");
+        heading.className = suspicious ? "red" : "green";
+        heading.textContent = `${data.status} · Risk Score ${score}/100`;
+        result.appendChild(heading);
+
+        const details = [
+          `Transaction amount: ₹${fmt(payload.amount)}`,
+          `Transaction hour: ${payload.hour}:00`,
+          `Transactions in last hour: ${payload.transactions_last_hour}`,
+          `Method: ${data.method || "Rule-based screening"}`,
+          `Risk indicators: ${(data.reasons || []).join(", ")}`
+        ];
+
+        if (data.transaction && data.transaction.id !== undefined) {
+          details.push(`Saved transaction ID: #${data.transaction.id}`);
+        }
+
+        details.forEach(text => {
+          const p = document.createElement("p");
+          p.textContent = text;
+          result.appendChild(p);
+        });
+
+        await loadHistory();
+        await refreshStats();
+      } catch (error) {
+        result.textContent = "Analysis failed: " + error.message;
+        showToast("Analysis failed: " + error.message, true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    $("transactionForm").addEventListener("reset", () => {
+      setTimeout(() => {
+        $("result").textContent = "Enter transaction details and select Analyze Risk.";
+      }, 0);
+    });
+
+    /* Trained Random Forest evaluation on one dataset sample */
+    $("mlTestButton").addEventListener("click", async () => {
+      const button = $("mlTestButton");
+      const output = $("mlResult");
+      button.disabled = true;
+      output.textContent = "Selecting a dataset row and evaluating the ML model...";
+
+      try {
+        const data = await apiRequest("/dataset/evaluate-sample", {
+          method: "POST"
+        });
+
+        output.replaceChildren();
+        const heading = document.createElement("h3");
+        heading.className = Number(data.predicted_class) === 1 ? "red" : "green";
+        heading.textContent = `Prediction: ${data.predicted_label}`;
+        output.appendChild(heading);
+
+        const details = [
+          `Actual dataset label: ${data.actual_label}`,
+          `Prediction result: ${data.result}`,
+          `Fraud probability: ${data.fraud_probability_percent}%`,
+          `Dataset row: ${fmt(data.dataset_row)}`,
+          `Model status: ${data.status}`,
+          `Prediction matched actual label: ${data.correct ? "Yes" : "No"}`
+        ];
+
+        if (data.transaction && data.transaction.id !== undefined) {
+          details.push(`Saved transaction ID: #${data.transaction.id}`);
+        }
+
+        details.forEach(text => {
+          const p = document.createElement("p");
+          p.textContent = text;
+          output.appendChild(p);
+        });
+
+        await loadHistory();
+        await refreshStats();
+      } catch (error) {
+        output.textContent = "ML evaluation failed: " + error.message;
+        showToast("ML evaluation failed: " + error.message, true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    async function checkConnection() {
+      try {
+        const data = await apiRequest("/");
+        showToast(
+          `${data.status}. ML model ${data.ml_model_loaded ? "loaded" : "not loaded"}.`
+        );
+        await refreshStats();
+      } catch {
+        showToast("Backend connection failed. Start FastAPI first.", true);
+        await refreshStats();
+      }
+    }
+
+    async function refreshDashboard() {
+      await Promise.all([refreshStats(), loadMetrics(), loadHistory()]);
+      drawActivityChart();
+    }
+
+    function applyTheme(theme) {
+      document.body.classList.toggle("light", theme === "light");
+      try {
+        localStorage.setItem("finguard-theme", theme);
+      } catch {
+        /* Ignore storage errors in restricted browsing modes */
+      }
+      drawActivityChart();
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.contains("light");
+      applyTheme(isLight ? "dark" : "light");
+    }
+
+    $("themeToggle").addEventListener("click", toggleTheme);
+    $("mobileTheme").addEventListener("click", toggleTheme);
+    $("refreshMetrics").addEventListener("click", loadMetrics);
+    $("topRefresh").addEventListener("click", refreshDashboard);
+    $("sidebarRefresh").addEventListener("click", refreshDashboard);
+    $("sidebarConnection").addEventListener("click", checkConnection);
+
+    $("clearActivity").addEventListener("click", async () => {
+      const button = $("clearActivity");
+      button.disabled = true;
+      try {
+        await apiRequest("/history", { method: "DELETE" });
+        riskScores = [];
+        renderEmptyHistory("No activity recorded yet.");
+        await refreshStats();
+        showToast("Transaction history cleared.");
+      } catch (error) {
+        showToast("Could not clear history: " + error.message, true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    document.querySelectorAll(".nav-link[href]").forEach(link => {
+      link.addEventListener("click", () => {
+        document.querySelectorAll(".nav-link[href]").forEach(item => {
+          item.classList.remove("active");
+        });
+        link.classList.add("active");
+      });
+    });
+
+    try {
+      const savedTheme = localStorage.getItem("finguard-theme");
+      if (savedTheme === "light") {
+        document.body.classList.add("light");
+      }
+    } catch {
+      /* Ignore storage read errors */
+    }
+
+    $("currentDate").textContent =
+      new Date().toLocaleDateString(undefined, {
+        weekday: "short",
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+      }) + " · Local development environment";
+
+    window.addEventListener("resize", drawActivityChart);
+    renderEmptyHistory("No activity recorded yet.");
+    refreshDashboard();
+  </script>
+</body>
+</html>

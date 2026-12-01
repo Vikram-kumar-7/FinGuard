@@ -1,0 +1,17 @@
+{
+  "model_name": "Random Forest Classifier",
+  "dataset_rows": 284807,
+  "training_rows": 227845,
+  "testing_rows": 56962,
+  "accuracy": 0.9995962220427653,
+  "fraud_precision": 0.9411764705882353,
+  "fraud_recall": 0.8163265306122449,
+  "fraud_f1_score": 0.8743169398907104,
+  "roc_auc": 0.9630272515590367,
+  "confusion_matrix": {
+    "true_negative": 56859,
+    "false_positive": 5,
+    "false_negative": 18,
+    "true_positive": 80
+  }
+}
